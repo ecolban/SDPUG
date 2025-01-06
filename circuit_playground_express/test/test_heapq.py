@@ -1,10 +1,10 @@
-import os
 import sys
 from random import randrange
+from pathlib import Path
 
-test_dir = os.path.dirname(__file__)
-src_dir = os.path.join(test_dir, '..', 'src')
-sys.path.append(src_dir)
+test_dir = Path(__file__).parent
+src_dir = test_dir.parent / 'src'
+sys.path.append(str(src_dir))
 
 from uheapq import heapify, heappush, heappop
 
@@ -29,7 +29,7 @@ def test_heapify():
 def test_heappush():
     n = 1000
     a = []
-    for i in range(n):
+    for _ in range(n):
         heappush(a, randrange(1000))
     assert len(a) == n
     assert_heap_ordered(a)
