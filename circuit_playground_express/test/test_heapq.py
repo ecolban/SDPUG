@@ -13,7 +13,7 @@ def parent(i):
     return (i - 1) // 2
 
 
-def assert_heap_ordered(heap):
+def assert_heap_order(heap):
     n = len(heap)
     for i in range(1, n):
         assert heap[parent(i)] <= heap[i]
@@ -23,7 +23,7 @@ def test_heapify():
     n = 1000
     a = [randrange(1000) for _ in range(n)]
     heapify(a)
-    assert_heap_ordered(a)
+    assert_heap_order(a)
 
 
 def test_heappush():
@@ -32,7 +32,7 @@ def test_heappush():
     for _ in range(n):
         heappush(a, randrange(1000))
     assert len(a) == n
-    assert_heap_ordered(a)
+    assert_heap_order(a)
 
 
 def test_heappop():

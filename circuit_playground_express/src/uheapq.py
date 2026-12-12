@@ -41,7 +41,7 @@ def heappop(heap):
     """Raises an IndexError if the heap is empty."""
     if len(heap) <= 1:
         return heap.pop()
-    x = heap.pop()
+    x = heap.pop()  # remove and return the last item of the list
     res, heap[0] = heap[0], x
     _sift_down(heap, 0)
     return res
